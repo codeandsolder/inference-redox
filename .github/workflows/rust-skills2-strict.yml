@@ -2,6 +2,7 @@ name: Strict Rust
 
 on:
   pull_request:
+  merge_group:
   push:
     branches: [main]
 
@@ -18,3 +19,13 @@ jobs:
     with:
       cargo-args: --workspace --all-targets --all-features
       ban-python-outside-ci: true
+
+  merge-gate:
+    name: Inference strict merge gate
+    needs: [strict-rust]
+    if: ${{ always() }}
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@9a5b41e92d85ff62adafb87af52660dcf26abddf # main
+    with:
+      needs-json: ${{ toJSON(needs) }}
+      expected-results: |
+        [["strict-rust","success"]]

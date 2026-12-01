@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  merge_group:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
@@ -15,9 +16,19 @@ permissions:
 jobs:
   rust-shared-sccache:
     name: Native nightly shared sccache
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@6aa61ce68db7fd51373626c15e9cefd7d96404b9 # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@9a5b41e92d85ff62adafb87af52660dcf26abddf # main
     with:
       rust-components: "clippy rustfmt"
       rustflags: "-C target-cpu=x86-64-v2"
-      command: >-
-        cargo test --workspace --all-features
+      test-suites: |
+        [{"name":"native","cargo":["--workspace","--all-features"],"doctests":["--workspace","--all-features"]}]
+
+  merge-gate:
+    name: Inference CI merge gate
+    needs: [rust-shared-sccache]
+    if: ${{ always() }}
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@9a5b41e92d85ff62adafb87af52660dcf26abddf # main
+    with:
+      needs-json: ${{ toJSON(needs) }}
+      expected-results: |
+        [["rust-shared-sccache","success"]]
