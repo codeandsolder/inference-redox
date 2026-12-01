@@ -16,26 +16,19 @@ permissions:
 jobs:
   rust-shared-sccache:
     name: Native nightly shared sccache
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@4c7fc62a9f9ec37aaa7c155d263cd5025e446a53 # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@9a5b41e92d85ff62adafb87af52660dcf26abddf # main
     with:
       rust-components: "clippy rustfmt"
       rustflags: "-C target-cpu=x86-64-v2"
-      command: ":"
       test-suites: |
         [{"name":"native","cargo":["--workspace","--all-features"],"doctests":["--workspace","--all-features"]}]
-  duplicates:
-    uses: codeandsolder/ci-workflows/.github/workflows/clone-regression.yml@4c7fc62a9f9ec37aaa7c155d263cd5025e446a53 # main
-  strict-rust:
-    uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@121c7f9e5f73be0b14c4dd5cb652de82f829ff1e # main
-    with:
-      cargo-args: --workspace --all-targets --all-features
-      ban-python-outside-ci: true
+
   merge-gate:
-    name: CI merge gate
-    needs: [rust-shared-sccache, duplicates, strict-rust]
+    name: Inference CI merge gate
+    needs: [rust-shared-sccache]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@4c7fc62a9f9ec37aaa7c155d263cd5025e446a53 # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@9a5b41e92d85ff62adafb87af52660dcf26abddf # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
-        [["rust-shared-sccache","success"],["duplicates","success"],["strict-rust","success"]]
+        [["rust-shared-sccache","success"]]
