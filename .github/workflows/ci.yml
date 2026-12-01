@@ -15,7 +15,7 @@ permissions:
 jobs:
   rust-shared-sccache:
     name: Native nightly shared sccache
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@4c7fc62a9f9ec37aaa7c155d263cd5025e446a53 # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@6aa61ce68db7fd51373626c15e9cefd7d96404b9 # main
     with:
       rust-components: "clippy rustfmt"
       rustflags: "-C target-cpu=x86-64-v2"
