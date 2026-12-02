@@ -24,7 +24,7 @@ jobs:
     name: Inference strict merge gate
     needs: [strict-rust]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@31df841e7e430e9d22934d481d2269455d0d11a7 # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@887de5b94b31a202a3433e1034cd7b7eafac4dd2 # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
