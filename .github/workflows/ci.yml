@@ -16,7 +16,7 @@ permissions:
 jobs:
   rust-shared-sccache:
     name: Native nightly shared sccache
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@0e52acdff6cf89d41d29c4641fcc5d233299c9db # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@8d928612c6aee9678fb1a0334c66f519fc3dec50 # main
     with:
       rust-components: "clippy rustfmt"
       rustflags: "-C target-cpu=x86-64-v2"
@@ -27,7 +27,7 @@ jobs:
     name: Inference CI merge gate
     needs: [rust-shared-sccache]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@0e52acdff6cf89d41d29c4641fcc5d233299c9db # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@8d928612c6aee9678fb1a0334c66f519fc3dec50 # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
