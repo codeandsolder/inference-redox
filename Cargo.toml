@@ -9,7 +9,7 @@ repository = "https://github.com/codeandsolder/inference-redox"
 
 [dependencies]
 async-trait = "0.1.92"
-jsonschema = { version = "0.64.0", default-features = false }
+jsonschema = { version = "0.64.1", default-features = false }
 wreq = { git = "https://github.com/codeandsolder/wreq-exp.git", rev = "253bc74c96d8820149d5de1ec529962c1192c83c", features = ["json"] }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
