@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   strict-rust:
-    uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@24a9133bfb0b2f986e3800b6b56e6683ab7c30de # main
+    uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@845186e8dfe8a8de8644a64d6939d7ba997d2a5e # main
     with:
       cargo-args: --workspace --all-targets --all-features
       ban-python-outside-ci: true
@@ -24,7 +24,7 @@ jobs:
     name: Inference strict merge gate
     needs: [strict-rust]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@34fc0b62e0ce19a21b6fd92acc34535107967a26 # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@d2c40c5f7e149ae40284f96a9ecbab7fa31e421a # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
