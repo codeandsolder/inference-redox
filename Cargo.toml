@@ -8,7 +8,7 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/codeandsolder/inference-redox"
 
 [dependencies]
-async-trait = "0.1.92"
+async-trait = "0.1.95"
 jsonschema = { version = "0.67.0", default-features = false }
 wreq = { git = "https://github.com/codeandsolder/wreq-exp.git", rev = "aa4083697ec8fb14b8da1212e022b35a07ba46f8", features = ["json"] }
 serde = { version = "1.0.230", features = ["derive"] }
